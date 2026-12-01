@@ -1,15 +1,50 @@
 # Theatre Ticket Booking Management System
 
-1.Dashboard Image : https://github.com/ManishPoojary014/theater-ticket-management-system/blob/main/dashboard.png
+1.Dashboard Image : 
 
-2.Add Record : https://github.com/ManishPoojary014/theater-ticket-management-system/blob/main/add-record.png
 
-3.Update Record : https://github.com/ManishPoojary014/theater-ticket-management-system/blob/main/edit-record.png
+<img width="1917" height="962" alt="dashboard" src="https://github.com/user-attachments/assets/992ebede-57f7-4da3-be86-d8d89943330f" />
 
-4.Delete a Record : https://github.com/ManishPoojary014/theater-ticket-management-system/blob/main/delete-record.png
 
-6.Search By Date : https://github.com/ManishPoojary014/theater-ticket-management-system/blob/main/search-by-date.png
+https://github.com/ManishPoojary014/theater-ticket-management-system/blob/main/dashboard.png
 
-7.Search By Movie :https://github.com/ManishPoojary014/theater-ticket-management-system/blob/main/search-by-movie.png
+2.Add Record :
 
-8.Search By Customer : https://github.com/ManishPoojary014/theater-ticket-management-system/blob/main/Search-By-Customer.png
+<img width="437" height="865" alt="add-record" src="https://github.com/user-attachments/assets/527dfb27-58d8-436d-9226-19acfc4708e3" />
+
+https://github.com/ManishPoojary014/theater-ticket-management-system/blob/main/add-record.png
+
+3.Update Record : 
+
+<img width="411" height="725" alt="edit-record" src="https://github.com/user-attachments/assets/34f0dad4-4d7a-48fc-b389-b6a55fd78dfc" />
+
+
+https://github.com/ManishPoojary014/theater-ticket-management-system/blob/main/edit-record.png
+
+4.Delete a Record : 
+
+
+<img width="1882" height="897" alt="delete-record" src="https://github.com/user-attachments/assets/31fcdaf9-acb4-4f01-bc59-a02f2177d4e8" />
+
+
+https://github.com/ManishPoojary014/theater-ticket-management-system/blob/main/delete-record.png
+
+6.Search By Date :
+
+<img width="861" height="697" alt="search-by-date" src="https://github.com/user-attachments/assets/3462c148-8f50-432d-9c0a-78c58be860c7" />
+
+
+https://github.com/ManishPoojary014/theater-ticket-management-system/blob/main/search-by-date.png
+
+7.Search By Movie :
+
+<img width="870" height="635" alt="search-by-movie" src="https://github.com/user-attachments/assets/5a1a0e43-1b24-43a2-96cb-5db24fa04a71" />
+
+https://github.com/ManishPoojary014/theater-ticket-management-system/blob/main/search-by-movie.png
+
+8.Search By Customer : 
+
+![Uploading Search-By-Customer.png…]()
+
+
+https://github.com/ManishPoojary014/theater-ticket-management-system/blob/main/Search-By-Customer.png
