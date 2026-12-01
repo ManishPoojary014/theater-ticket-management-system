@@ -24,7 +24,8 @@ https://github.com/ManishPoojary014/theater-ticket-management-system/blob/main/e
 4.Delete a Record : 
 
 
-<img width="1882" height="897" alt="delete-record" src="https://github.com/user-attachments/assets/31fcdaf9-acb4-4f01-bc59-a02f2177d4e8" />
+<img width="1108" height="805" alt="delete_record" src="https://github.com/user-attachments/assets/71f84ca8-353d-44ef-b5ae-ad6b22de3b3f" />
+
 
 
 https://github.com/ManishPoojary014/theater-ticket-management-system/blob/main/delete-record.png
