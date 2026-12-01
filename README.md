@@ -44,7 +44,8 @@ https://github.com/ManishPoojary014/theater-ticket-management-system/blob/main/s
 
 8.Search By Customer : 
 
-![Uploading Search-By-Customer.png…]()
+<img width="848" height="567" alt="Search-By-Customer" src="https://github.com/user-attachments/assets/f33a6b2c-f69f-45a4-a04d-f4389461eb12" />
+
 
 
 https://github.com/ManishPoojary014/theater-ticket-management-system/blob/main/Search-By-Customer.png
