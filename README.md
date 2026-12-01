@@ -28,7 +28,7 @@ https://github.com/ManishPoojary014/theater-ticket-management-system/blob/main/e
 
 
 
-https://github.com/ManishPoojary014/theater-ticket-management-system/blob/main/delete-record.png
+https://github.com/ManishPoojary014/theater-ticket-management-system/blob/main/delete_record.png
 
 6.Search By Date :
 
