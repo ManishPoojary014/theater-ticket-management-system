@@ -1,6 +1,8 @@
 
 const API = '/api/v1/theatre-bookings';
 const PRICE = 200;
+const MIN_SEATS = 1;
+const MAX_SEATS = 100;
 
 const $ = id => document.getElementById(id);
 
@@ -61,31 +63,83 @@ function esc(s) {
     }[c]));
 }
 
-// API request
+// API request with error handling
 async function request(url, opts = {}) {
-    const r = await fetch(url, opts);
+    let r;
 
+    try {
+        r = await fetch(url, {
+            ...opts,
+            headers: {
+                Accept: 'application/json',
+                ...opts.headers
+            }
+        });
+    } catch (error) {
+        throw new Error(
+            'Unable to connect to the server. Please check whether Spring Boot is running.'
+        );
+    }
+
+    // Handle HTTP 204 No Content
     if (r.status === 204) {
+        if (!r.ok) {
+            throw new Error(`Request failed (${r.status})`);
+        }
         return null;
     }
 
-    let data;
+    const responseText = await r.text();
 
-    try {
-        data = await r.json();
-    } catch {
-        data = null;
+    let data = null;
+
+    if (responseText) {
+        try {
+            data = JSON.parse(responseText);
+        } catch {
+            data = null;
+        }
     }
 
     if (!r.ok) {
         throw new Error(
             data?.message ||
             data?.error ||
+            responseText ||
             `Request failed (${r.status})`
         );
     }
 
     return data;
+}
+
+// Validate booking form
+function validateBooking(payload) {
+    if (!payload.customerName) {
+        return 'Customer name is required.';
+    }
+
+    if (!payload.movieName) {
+        return 'Movie name is required.';
+    }
+
+    if (!payload.showDate) {
+        return 'Please select a show date.';
+    }
+
+    if (!payload.showTime) {
+        return 'Please select a show time.';
+    }
+
+    if (
+        !Number.isInteger(payload.seatsBooked) ||
+        payload.seatsBooked < MIN_SEATS ||
+        payload.seatsBooked > MAX_SEATS
+    ) {
+        return `Seats must be between ${MIN_SEATS} and ${MAX_SEATS}.`;
+    }
+
+    return null;
 }
 
 // Render booking table
@@ -137,7 +191,7 @@ function render(data) {
 
                 <td>
                     <span class="badge bg-light text-primary border">
-                        ${b.seatsBooked}
+                        ${esc(b.seatsBooked)}
                     </span>
                 </td>
 
@@ -150,7 +204,7 @@ function render(data) {
                 <td class="text-nowrap">
                     <button
                         class="btn btn-sm btn-outline-primary action-btn me-1"
-                        onclick="editBooking(${b.bookingId})"
+                        onclick="editBooking(${Number(b.bookingId)})"
                         title="Edit booking">
 
                         <i class="bi bi-pencil-square"></i>
@@ -158,7 +212,7 @@ function render(data) {
 
                     <button
                         class="btn btn-sm btn-outline-danger action-btn"
-                        onclick="deleteBooking(${b.bookingId})"
+                        onclick="deleteBooking(${Number(b.bookingId)})"
                         title="Delete booking">
 
                         <i class="bi bi-trash3"></i>
@@ -239,6 +293,15 @@ $('bookingForm').addEventListener('submit', async e => {
         showTime: $('showTime').value,
         seatsBooked: Number($('seatsBooked').value)
     };
+
+    // Client-side validation
+    const validationError = validateBooking(payload);
+
+    if (validationError) {
+        message(validationError, 'warning');
+        showToast(validationError, 'warning');
+        return;
+    }
 
     const saveBtn = $('saveBtn');
 
@@ -323,25 +386,85 @@ window.editBooking = async id => {
     }
 };
 
-// Delete booking
-window.deleteBooking = async id => {
-    if (!confirm(`Are you sure you want to delete booking #${id}?`)) {
+// Delete confirmation modal
+let selectedDeleteId = null;
+
+const deleteModal = new bootstrap.Modal(
+    $('deleteModal')
+);
+
+// Open delete confirmation modal
+window.deleteBooking = id => {
+
+    const booking = rows.find(
+        b => Number(b.bookingId) === Number(id)
+    );
+
+    if (!booking) {
+        showToast('Booking details not found.', 'error');
         return;
     }
 
+    selectedDeleteId = id;
+
+    // Display booking details
+    $('deleteBookingId').textContent = '#' + booking.bookingId;
+    $('deleteCustomer').textContent = booking.customerName;
+    $('deleteMovie').textContent = booking.movieName;
+    $('deleteDate').textContent = booking.showDate;
+    $('deleteTime').textContent = booking.showTime;
+    $('deleteSeats').textContent = booking.seatsBooked;
+    $('deleteAmount').textContent = money(booking.totalAmount);
+
+    // Show modal
+    deleteModal.show();
+};
+
+
+// Confirm and delete booking
+$('confirmDeleteBtn').onclick = async () => {
+
+    if (selectedDeleteId === null) {
+        return;
+    }
+
+    const btn = $('confirmDeleteBtn');
+
+    btn.disabled = true;
+
+    btn.innerHTML = `
+        <span class="spinner-border spinner-border-sm me-2"></span>
+        Deleting...
+    `;
+
     try {
-        await request(`${API}/${id}`, {
+
+        await request(`${API}/${selectedDeleteId}`, {
             method: 'DELETE'
         });
+
+        deleteModal.hide();
 
         message('Booking deleted successfully.', 'success');
         showToast('Booking deleted successfully!', 'success');
 
+        selectedDeleteId = null;
+
         await load();
 
     } catch (e) {
+
         message(e.message, 'danger');
         showToast(e.message, 'error');
+
+    } finally {
+
+        btn.disabled = false;
+
+        btn.innerHTML = `
+            <i class="bi bi-trash3 me-1"></i>
+            Delete Booking
+        `;
     }
 };
 
@@ -394,6 +517,31 @@ $('resetBtn').onclick = async () => {
     await load();
 };
 
+// Generate report URL using URLSearchParams
+function generateReportURL(type, value) {
+    const params = new URLSearchParams();
+
+    let endpoint;
+
+    if (type === 'date') {
+        endpoint = '/reports/date';
+        params.set('showDate', value);
+
+    } else if (type === 'movie') {
+        endpoint = '/reports/movie';
+        params.set('movieName', value);
+
+    } else if (type === 'customer') {
+        endpoint = '/reports/customer';
+        params.set('customerName', value);
+
+    } else {
+        throw new Error('Invalid report type.');
+    }
+
+    return `${API}${endpoint}?${params.toString()}`;
+}
+
 // Common function to generate reports
 async function generateReport(type, value) {
     if (!value) {
@@ -401,19 +549,9 @@ async function generateReport(type, value) {
         return;
     }
 
-    let url;
-
-    if (type === 'date') {
-        url = `${API}/reports/date?showDate=${encodeURIComponent(value)}`;
-
-    } else if (type === 'movie') {
-        url = `${API}/reports/movie?movieName=${encodeURIComponent(value)}`;
-
-    } else if (type === 'customer') {
-        url = `${API}/reports/customer?customerName=${encodeURIComponent(value)}`;
-    }
-
     try {
+        const url = generateReportURL(type, value);
+
         const data = await request(url);
 
         render(data);
