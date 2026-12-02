@@ -126,4 +126,3 @@ Deployed on **Railway** with Spring Boot and MySQL.
 
 
 
-https://github.com/ManishPoojary014/theater-ticket-management-system/blob/main/Search-By-Customer.png
