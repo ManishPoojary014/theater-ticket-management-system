@@ -123,9 +123,9 @@ function validateBooking(payload) {
         return 'Movie name is required.';
     }
 
-    if (!payload.showDate) {
-        return 'Please select a show date.';
-    }
+   if (payload.showDate < localToday) {
+    return 'Previous dates are not allowed.';
+}
 
     if (!payload.showTime) {
         return 'Please select a show time.';
@@ -279,6 +279,14 @@ function updatePricePreview() {
 }
 
 $('seatsBooked').addEventListener('input', updatePricePreview);
+
+// Prevent selecting previous dates
+const today = new Date();
+const localToday = new Date(
+    today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().split('T')[0];
+
+$('showDate').min = localToday;
 
 // Create or update booking
 $('bookingForm').addEventListener('submit', async e => {
