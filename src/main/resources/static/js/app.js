@@ -1,8 +1,18 @@
 
 const API = '/api/v1/theatre-bookings';
-const PRICE = 200;
 const MIN_SEATS = 1;
 const MAX_SEATS = 100;
+
+// Customer name validation
+const customerNameInput = document.getElementById('customerName');
+
+customerNameInput.addEventListener('input', function () {
+    this.value = this.value
+        .replace(/[^a-zA-Z ]/g, '')
+        .replace(/^\s+/, '')
+        .replace(/ {2,}/g, ' ');
+});
+
 
 const $ = id => document.getElementById(id);
 
@@ -273,12 +283,15 @@ async function load() {
 // Calculate price preview
 function updatePricePreview() {
     const seats = Number($('seatsBooked').value || 0);
+    const price = Number($('ticketPrice').value || 0);
 
+    $('previewPrice').textContent = money(price);
     $('previewSeats').textContent = seats;
-    $('previewTotal').textContent = money(seats * PRICE);
+    $('previewTotal').textContent = money(seats * price);
 }
 
 $('seatsBooked').addEventListener('input', updatePricePreview);
+$('ticketPrice').addEventListener('change', updatePricePreview);
 
 // Prevent selecting previous dates
 const today = new Date();
@@ -294,13 +307,14 @@ $('bookingForm').addEventListener('submit', async e => {
 
     const id = $('bookingId').value;
 
-    const payload = {
-        customerName: $('customerName').value.trim(),
-        movieName: $('movieName').value.trim(),
-        showDate: $('showDate').value,
-        showTime: $('showTime').value,
-        seatsBooked: Number($('seatsBooked').value)
-    };
+const payload = {
+    customerName: $('customerName').value.trim(),
+    movieName: $('movieName').value.trim(),
+    showDate: $('showDate').value,
+    showTime: $('showTime').value,
+    seatsBooked: Number($('seatsBooked').value),
+    ticketPrice: Number($('ticketPrice').value)
+};
 
     // Client-side validation
     const validationError = validateBooking(payload);
@@ -370,6 +384,7 @@ window.editBooking = async id => {
         $('showDate').value = b.showDate;
         $('showTime').value = b.showTime;
         $('seatsBooked').value = b.seatsBooked;
+        $('ticketPrice').value = b.ticketPrice || 200;
 
         $('formTitle').textContent = 'Edit Booking';
 
@@ -582,6 +597,13 @@ $('dateSearchBtn').onclick = () => {
 // Search by Movie
 $('movieSearchBtn').onclick = () => {
     const value = $('movieFilter').value.trim();
+
+    if (!value) {
+        load();
+        $('message').innerHTML = '';
+        return;
+    }
+
     generateReport('movie', value);
 };
 

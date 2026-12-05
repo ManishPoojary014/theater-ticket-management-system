@@ -29,6 +29,9 @@ public class TheatreBooking {
     private Integer seatsBooked;
 
     @Column(nullable = false, precision = 10, scale = 2)
+    private BigDecimal ticketPrice;
+
+    @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal totalAmount;
 
     // Default constructor
@@ -87,6 +90,14 @@ public class TheatreBooking {
 
     public void setSeatsBooked(Integer v) {
         seatsBooked = v;
+    }
+    // Getter and Setter for Ticket Price
+    public BigDecimal getTicketPrice() {
+    return ticketPrice;
+    }
+
+    public void setTicketPrice(BigDecimal v) {
+    ticketPrice = v;
     }
 
     // Getter and Setter for Total Amount

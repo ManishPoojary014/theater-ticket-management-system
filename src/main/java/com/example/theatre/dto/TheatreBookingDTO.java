@@ -38,6 +38,7 @@ public class TheatreBookingDTO {
     @Max(value = 100, message = "Maximum 100 seats can be booked")
     private Integer seatsBooked;
 
+    private BigDecimal ticketPrice;
     private BigDecimal totalAmount;
 
     public TheatreBookingDTO() {
@@ -89,6 +90,15 @@ public class TheatreBookingDTO {
 
     public void setSeatsBooked(Integer seatsBooked) {
         this.seatsBooked = seatsBooked;
+    }
+
+    // Getter and Setter for Ticket Price
+    public BigDecimal getTicketPrice() {
+        return ticketPrice;
+    }
+
+    public void setTicketPrice(BigDecimal ticketPrice) {
+    this.ticketPrice = ticketPrice;
     }
 
     public BigDecimal getTotalAmount() {

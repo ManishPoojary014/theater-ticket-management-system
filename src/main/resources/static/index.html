@@ -128,10 +128,12 @@
                             </label>
 
                             <input
+                                type="text"
                                 id="customerName"
                                 class="form-control"
                                 placeholder="Enter customer name"
                                 maxlength="100"
+                                autocomplete="off"
                                 required>
                         </div>
 
@@ -207,11 +209,25 @@
                                 required>
                         </div>
 
+                        <!-- Ticket Category -->
+<div class="mb-3">
+    <label for="ticketPrice" class="form-label">
+        Ticket Category
+    </label>
+
+    <select id="ticketPrice" class="form-control" required>
+        <option value="">-- Select Ticket Category --</option>
+        <option value="150">Normal - ₹150</option>
+        <option value="200">Premium - ₹200</option>
+        <option value="300">Recliner - ₹300</option>
+    </select>
+</div>
+
                         <!-- Price preview -->
                         <div class="price-box mb-3">
                             <div class="d-flex justify-content-between">
                                 <span>Price per ticket</span>
-                                <strong>₹200</strong>
+                                <strong id="previewPrice">₹0</strong>
                             </div>
 
                             <div class="d-flex justify-content-between mt-2">
@@ -313,8 +329,26 @@
             </label>
 
             <div class="input-group">
-                <input type="text" id="movieFilter"
-                       class="form-control" placeholder="Movie name">
+                <select id="movieFilter" class="form-control">
+    <option value="">All Movies</option>
+    <option value="Avengers: Doomsday">Avengers: Doomsday</option>
+    <option value="Dune">Dune</option>
+    <option value="The Shawshank Redemption">The Shawshank Redemption</option>
+    <option value="The Godfather">The Godfather</option>
+    <option value="The Dark Knight">The Dark Knight</option>
+    <option value="Inception">Inception</option>
+    <option value="Interstellar">Interstellar</option>
+    <option value="Titanic">Titanic</option>
+    <option value="Avatar">Avatar</option>
+    <option value="The Matrix">The Matrix</option>
+    <option value="Gladiator">Gladiator</option>
+    <option value="Jurassic Park">Jurassic Park</option>
+    <option value="The Lord of the Rings">The Lord of the Rings</option>
+    <option value="Harry Potter">Harry Potter</option>
+    <option value="Forrest Gump">Forrest Gump</option>
+    <option value="Pulp Fiction">Pulp Fiction</option>
+    <option value="Avengers: Endgame">Avengers: Endgame</option>
+</select>
                 <button class="btn btn-report" id="movieSearchBtn">
                     Search
                 </button>

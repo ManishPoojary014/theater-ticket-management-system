@@ -21,8 +21,6 @@ public class TheatreServiceImpl implements TheatreService {
 
     private final TheatreRepository repo;
 
-    private static final BigDecimal TICKET_PRICE = BigDecimal.valueOf(200);
-
     public TheatreServiceImpl(TheatreRepository repo) {
         this.repo = repo;
     }
@@ -38,6 +36,7 @@ public class TheatreServiceImpl implements TheatreService {
         d.setShowDate(e.getShowDate());
         d.setShowTime(e.getShowTime());
         d.setSeatsBooked(e.getSeatsBooked());
+        d.setTicketPrice(e.getTicketPrice());
         d.setTotalAmount(e.getTotalAmount());
 
         return d;
@@ -52,15 +51,28 @@ public class TheatreServiceImpl implements TheatreService {
         e.setShowTime(d.getShowTime().trim());
         e.setSeatsBooked(d.getSeatsBooked());
 
-        // Calculate total ticket amount
-        BigDecimal totalAmount = BigDecimal.valueOf(d.getSeatsBooked())
-                .multiply(TICKET_PRICE);
+        // Set selected ticket price
+BigDecimal ticketPrice = d.getTicketPrice();
 
-        e.setTotalAmount(totalAmount);
+if (ticketPrice == null ||
+        (ticketPrice.compareTo(BigDecimal.valueOf(150)) != 0 &&
+         ticketPrice.compareTo(BigDecimal.valueOf(200)) != 0 &&
+         ticketPrice.compareTo(BigDecimal.valueOf(300)) != 0)) {
+    throw new ResponseStatusException(
+            HttpStatus.BAD_REQUEST,
+            "Invalid ticket price"
+    );
+}
 
-        return e;
-    }
+e.setTicketPrice(ticketPrice);
 
+// Calculate total ticket amount
+BigDecimal totalAmount = BigDecimal.valueOf(d.getSeatsBooked())
+        .multiply(ticketPrice);
+e.setTotalAmount(totalAmount);
+
+return e;
+}
     // Find booking by ID
     private TheatreBooking find(Integer id) {
 
